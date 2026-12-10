@@ -1,0 +1,6 @@
+{
+  "csv": "data/labels.csv",
+  "cache": "data/cache",
+  "manifests": "data/split_manifests",
+  "outputs": "outputs"
+}
