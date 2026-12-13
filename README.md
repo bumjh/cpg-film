@@ -33,7 +33,7 @@ Use Python 3.10 or newer, with a PyTorch/torchvision installation compatible wit
 pip install -r requirements.txt
 ```
 
-Copy `paths.example.json` to `paths.local.json` and supply your own paths. Relative paths are resolved from the working directory; run commands from this repository. Data, patient identifiers, checkpoints, and experimental results are not distributed.
+Copy `paths.example.json` to `paths.local.json` and supply your own paths. Relative paths are resolved from the working directory; run commands from this repository. Data, patient identifiers, training checkpoints, and experimental results are not distributed. The seed-42 inference checkpoint is available in the [v1.0 release](https://github.com/bumjh/cpg-film/releases/tag/v1.0).
 
 Required inputs:
 
@@ -96,6 +96,28 @@ model.eval()
 with torch.inference_mode():
     probabilities = model(images)["final_logits"].sigmoid()
 ```
+
+### Operating Thresholds
+
+The released [v1.0 inference checkpoint](https://github.com/bumjh/cpg-film/releases/tag/v1.0) corresponds to the CPG-FiLM model trained with seed 42 and selected based on validation RG AUROC.
+
+The following operating thresholds were determined exclusively on the internal validation set:
+
+| Operating point | Threshold |
+| --- | ---: |
+| Targeting 95% specificity | 0.004520416259765625 |
+| Maximizing F1-score | 0.990234375 |
+
+An image is classified as RG when its predicted RG probability is **greater than or equal to** the selected threshold. These validation-derived thresholds were applied unchanged to the internal test set.
+
+```python
+threshold = 0.004520416259765625  # Targeting 95% validation specificity
+predicted_rg = probabilities >= threshold
+```
+
+AUROC and AUPRC are computed directly from continuous prediction probabilities and do not require a fixed classification threshold. AUPRC is calculated using average precision.
+
+These thresholds correspond specifically to the released seed-42 checkpoint; independently trained checkpoints require their own validation-derived thresholds.
 
 ## Verification
 
