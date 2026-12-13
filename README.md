@@ -74,7 +74,7 @@ python run.py --metrics-only
 
 `--clinical-weight` permits ablations, with separate Stage 2 output directories. `--batch-size` overrides the default for the selected stage. Use `--workers 0` when debugging multiprocessing issues.
 
-Results are written under `outputs/<method>/<method>_seed<seed>/`: best/last checkpoints, metric history (including validation AUPRC), test predictions, and an Excel report. Stage 2 also writes `clinical_rg_metrics.csv` (clinical-head and final RG AUROC/AUPRC) and `inference.pt`. Reports use patient-cluster bootstrap CIs (2,000 replicates by default); paired eyes are resampled together, while metrics remain image-level. Summary export aggregates existing reports without rerunning training.
+Results are written under `outputs/<method>/<method>_seed<seed>/`: best/last checkpoints, metric history (including validation AUPRC), test predictions, and an Excel report. Stage 2 also writes `clinical_rg_metrics.csv` (clinical-head and final RG AUROC/AUPRC) and `inference.pt`. Reports use patient-cluster bootstrap CIs (2,000 replicates by default); paired eyes are resampled together, while metrics remain image-level. 
 
 ## Inference checkpoint
 
