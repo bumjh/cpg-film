@@ -70,8 +70,6 @@ Stage 2 reuses Stage 1 checkpoints from the configured output root. To reuse com
 ```bash
 python run.py --dry-run
 python run.py --metrics-only
-python export_summary.py --input-root outputs/graph_film_clinical_rg_frozen_classifier_w0.25
-python export_summary.py --input-root outputs/baseline_mtl_imagenet
 ```
 
 `--clinical-weight` permits ablations, with separate Stage 2 output directories. `--batch-size` overrides the default for the selected stage. Use `--workers 0` when debugging multiprocessing issues.
